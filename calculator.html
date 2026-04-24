@@ -1,0 +1,63 @@
+<html>
+    <head>
+        <title>page</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="style.css">
+        <script>
+            function add() {
+                let n1 = Number(document.getElementById("num1").value);
+                let n2 = Number(document.getElementById("num2").value);
+                document.getElementById("result").innerHTML = "Result:"+(n1+n2);
+            }
+            function press(value) {
+                document.getElementById("adding").innerHTML += value;
+            }  
+            function calculate() {
+                let exp = document.getElementById("adding").innerHTML;
+                document.getElementById("result").innerHTML = eval(exp);
+            }
+            function clearDisplay() {
+                document.getElementById("adding").innerHTML = "";
+                document.getElementById("result").innerHTML = "";
+            }  
+        </script>
+    </head>
+    <body>
+        <!--botton-->
+        <div class="container text-center bg-dark mt-5 p-4">
+            <h4 class="text-light">Calculator</h4>
+            <div class="space bg-secondary">
+                <p class="text-light bg-secondary ms-auto text-end text-dark fs-4 pt-2" id="adding"></p>
+                <p class="text-light bg-secondary ms-auto text-end text-dark fs-4 pb-2" id="result"></p>
+            </div>
+            <div class="row mb-3 mt-4">
+                <div class="col"><button class="btn btn-secondary btn-sm w-100 py-1" onclick="press(1)">1</button></div>
+                <div class="col"><button class="btn btn-secondary btn-sm w-100 py-1" onclick="press(2)">2</button></div>
+                <div class="col"><button class="btn btn-secondary btn-sm w-100 py-1" onclick="press(3)">3</button></div>
+                <div class="col"><button class="btn btn-warning btn-sm w-100 py-1" onclick="press('/')">/</button></div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col"><button class="btn btn-secondary btn-sm w-100 py-1" onclick="press(4)">4</button></div>
+                <div class="col"><button class="btn btn-secondary btn-sm w-100 py-1" onclick="press(5)">5</button></div>
+                <div class="col"><button class="btn btn-secondary btn-sm w-100 py-1" onclick="press(6)">6</button></div>
+                <div class="col"><button class="btn btn-warning btn-sm w-100 py-1" onclick="press('*')">x</button></div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col"><button class="btn btn-secondary btn-sm w-100 py-1" onclick="press(7)">7</button></div>
+                <div class="col"><button class="btn btn-secondary btn-sm w-100 py-1" onclick="press(8)">8</button></div>
+                <div class="col"><button class="btn btn-secondary btn-sm w-100 py-1" onclick="press(9)">9</button></div>
+                <div class="col"><button class="btn btn-warning btn-sm w-100 py-1" onclick="press('-')">-</button></div>
+            </div>
+
+            <div class="row mb-3 mt-3">
+                <div class="col"><button class="btn btn-warning btn-sm w-100 py-1" onclick="clearDisplay()">C</button></div>
+                <div class="col"><button class="btn btn-secondary btn-sm w-100 py-1" onclick="press(0)">0</button></div>
+                <div class="col"><button class="btn btn-warning btn-sm w-100 py-1" onclick="calculate()">=</button></div>
+                <div class="col"><button class="btn btn-warning btn-sm w-100 py-1" onclick="press('+')">+</button></div>
+            </div>
+        </div>
+    </body>
+</html>
